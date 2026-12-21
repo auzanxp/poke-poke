@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 const libraries = [
   { name: "Pokémon", href: "/" },
   { name: "Berries", href: "/berries" },
+  { name: "favorites", href: "/pokemon/favorites" },
 ] as const;
 
 export type Library = (typeof libraries)[number]["name"];

@@ -12,6 +12,10 @@ const nextConfig: NextConfig = {
         source: "/berries/:path*",
         destination: `${berriesOrigin}/berries/:path*`,
       },
+      {
+        source: "/pokemon/favorite",
+        destination: "/pokemon/favorite",
+      },
     ];
   },
   images: {

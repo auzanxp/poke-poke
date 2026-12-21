@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { ArrowLeft, Search } from "lucide-react";
+import { ArrowLeft, Heart, Search } from "lucide-react";
 import { getPage } from "../lib/catalog";
 import { LibraryNavigation, type Library } from "./navigation";
 import { useDetails } from "../hooks/use-details";
@@ -66,6 +66,8 @@ export function FieldGuide<T>({
   const [query, setQuery] = useState("");
   const [page, setPage] = useState(1);
   const [selected, setSelected] = useState<Item<T> | null>(null);
+  const [favorites, setFavorites] = useState<number[]>([]);
+  const [selectedFavorites, setSelectedFavorites] = useState<boolean>(false);
 
   const layout = useCatalogLayout();
   const singleColumn = layout === "single";
@@ -95,6 +97,16 @@ export function FieldGuide<T>({
   function changePage(next: number) {
     setPage(next);
     setSelected(null);
+  }
+
+  function toggleFavorite(id: number) {
+    console.log("toggleFavorite", id, favorites);
+    setFavorites((prev) => {
+      if (prev.includes(id)) {
+        return prev.filter((fav) => fav !== id);
+      }
+      return [...prev, id];
+    })
   }
 
   useEffect(() => {
@@ -157,6 +169,11 @@ export function FieldGuide<T>({
           aria-label={library + " index"}
           className={`py-5 md:border-r md:border-line md:py-8 md:pr-6 lg:pr-9 ${selected ? "max-md:hidden" : ""}`}
         >
+          <button
+            onClick={() => setSelectedFavorites(!selectedFavorites)}
+          >
+            Favorites
+          </button>
           <label className="relative block">
             <Search aria-hidden="true" className="absolute top-3.5 left-4 text-muted" size={20} />
             <input
@@ -187,6 +204,15 @@ export function FieldGuide<T>({
                   <span className="text-lg font-semibold tracking-tight wrap-anywhere lg:text-xl">
                     {item.name}
                   </span>
+                  <button
+                    type="button"
+                    className={`ml-auto rounded-full p-1.5 ${favorites.includes(item.id) ? "bg-accent/10 text-accent" : "text-muted hover:bg-muted/10"}`}
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      toggleFavorite(item.id);
+                    }}>
+                    <Heart size={18} aria-label={favorites.includes(item.id) ? "Remove from favorites" : "Add to favorites"} />
+                  </button>
                 </button>
               </li>
             ))}
@@ -221,6 +247,13 @@ export function FieldGuide<T>({
             </div>
           )}
         </section>
+        {selectedFavorites && (
+          <div>
+            <h2 className="font-serif text-2xl font-semibold">Favorites</h2>
+            {favorites}
+
+          </div>
+        )}
 
         {active && (
           <article
