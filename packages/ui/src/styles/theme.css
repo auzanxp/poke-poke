@@ -1,0 +1,96 @@
+@theme {
+  --font-sans: "Geist Variable", Arial, sans-serif;
+  --font-serif: "Newsreader Variable", Georgia, serif;
+  --font-mono: "Geist Mono Variable", monospace;
+  --color-canvas: #faf9f5;
+  --color-ink: #1c1c1a;
+  --color-muted: #686863;
+  --color-line: #deddd6;
+  --color-pokedex: #b83227;
+  --color-botanical: #28603b;
+}
+
+@theme inline {
+  --color-accent: var(--library-accent);
+}
+
+@layer base {
+  body {
+    @apply bg-canvas text-ink antialiased;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-accent;
+  }
+
+  button:enabled,
+  a {
+    cursor: pointer;
+  }
+
+  dialog[open] {
+    margin: auto;
+  }
+
+  body:has(dialog[open]) {
+    overflow: hidden;
+  }
+}
+
+@layer components {
+  .primary-button {
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded bg-accent px-4 font-medium text-white hover:brightness-90 motion-safe:transition;
+  }
+
+  .icon-button {
+    @apply grid size-11 place-items-center rounded border border-ink/50 enabled:hover:bg-ink/5 disabled:opacity-35;
+  }
+
+  .field {
+    @apply min-h-11 w-full rounded border border-ink/50 bg-white/40 px-3 text-base font-normal placeholder:text-muted;
+  }
+
+  .guide-list {
+    @apply grid gap-x-3 lg:gap-x-4;
+    grid-template-columns: max-content clamp(3rem, 7.6svh, 4.75rem) minmax(0, 1fr);
+  }
+
+  .guide-list > li,
+  .guide-row {
+    @apply col-span-full grid grid-cols-subgrid;
+  }
+
+  .guide-row {
+    @apply items-center border-l-3 border-transparent px-3 py-2 text-left hover:bg-ink/4 motion-safe:transition-colors;
+  }
+
+  .guide-row[aria-current="true"] {
+    @apply border-accent bg-accent/7;
+  }
+
+  .guide-row img {
+    width: 100%;
+    height: auto;
+  }
+
+  .plate {
+    @apply relative my-3 grid place-items-center;
+    height: clamp(12rem, 34svh, 23rem);
+  }
+
+  .plate img {
+    @apply size-full object-contain;
+  }
+
+  @media (width < 48rem) {
+    .plate {
+      height: clamp(10rem, 25svh, 13rem);
+    }
+  }
+
+  @media (min-width: 64rem) and (max-height: 47rem) {
+    .plate {
+      height: max(12rem, 28svh);
+    }
+  }
+}

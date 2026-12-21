@@ -1,0 +1,11 @@
+{
+  "name": "@poke/api",
+  "private": true,
+  "exports": "./src/index.ts",
+  "peerDependencies": {
+    "next": "^16"
+  },
+  "dependencies": {
+    "zod": "^4.6.7"
+  }
+}

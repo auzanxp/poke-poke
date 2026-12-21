@@ -1,0 +1,17 @@
+@import "tailwindcss";
+@import "@poke/ui/theme.css";
+@source "../../../packages/ui/src";
+
+:root {
+  --library-accent: var(--color-botanical);
+}
+
+.plate img {
+  max-height: 14rem;
+}
+
+/* Keep pixel edges sharp when scaling up small PokéAPI item sprites. */
+.plate img[src*="/sprites/items/"] {
+  image-rendering: pixelated;
+  max-height: 11rem;
+}

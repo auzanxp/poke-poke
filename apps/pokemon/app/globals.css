@@ -1,0 +1,7 @@
+@import "tailwindcss";
+@import "@poke/ui/theme.css";
+@source "../../../packages/ui/src";
+
+:root {
+  --library-accent: var(--color-pokedex);
+}

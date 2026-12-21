@@ -1,0 +1,25 @@
+{
+  "name": "@poke/ui",
+  "private": true,
+  "exports": {
+    ".": "./src/components/field-guide.tsx",
+    "./add-entry": "./src/components/add-entry.tsx",
+    "./status": "./src/components/status.tsx",
+    "./theme.css": "./src/styles/theme.css",
+    "./fonts.css": "./src/styles/fonts.css"
+  },
+  "peerDependencies": {
+    "next": "^16",
+    "react": "^19"
+  },
+  "devDependencies": {
+    "@types/react": "^19"
+  },
+  "dependencies": {
+    "@fontsource-variable/geist": "^5.3.1",
+    "@fontsource-variable/geist-mono": "^5.3.1",
+    "@fontsource-variable/newsreader": "^5.3.1",
+    "lucide-react": "^1.92.0",
+    "react-hook-form": "^7.93.0"
+  }
+}

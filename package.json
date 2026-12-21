@@ -1,0 +1,38 @@
+{
+  "name": "poke-poke",
+  "version": "0.1.0",
+  "private": true,
+  "workspaces": ["apps/*", "packages/*"],
+  "scripts": {
+    "dev": "bun run --filter './apps/*' dev",
+    "build": "bun run --filter './apps/*' build",
+    "start": "bun run --filter './apps/*' start",
+    "typecheck": "bun run --filter './apps/*' typecheck",
+    "check": "bun run lint && bun run typecheck && bun run test:coverage && bun run build",
+    "check:zones": "vitest run --project zones",
+    "test": "vitest run --project packages",
+    "test:coverage": "vitest run --project packages --coverage",
+    "lint": "eslint"
+  },
+  "devDependencies": {
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/react": "^16.3.3",
+    "@vitest/coverage-v8": "^5.1.2",
+    "eslint": "^10",
+    "eslint-config-next": "16.5.1",
+    "jsdom": "^26.1.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "typescript": "^5",
+    "vitest": "^5.1.2"
+  },
+  "packageManager": "bun@1.4.2",
+  "ignoreScripts": [
+    "sharp",
+    "unrs-resolver"
+  ],
+  "trustedDependencies": [
+    "sharp",
+    "unrs-resolver"
+  ]
+}
